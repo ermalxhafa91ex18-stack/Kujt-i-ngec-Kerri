@@ -2,77 +2,85 @@ package com.ermal11.kujtinegeckerri
 
 import android.app.Activity
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.graphics.Color
-import android.view.Gravity
-import android.widget.LinearLayout
-import android.widget.TextView
-import android.widget.ProgressBar
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
 
 class MainActivity : Activity() {
-    private val handler = Handler(Looper.getMainLooper())
-    private var progress = 0
-    private lateinit var progressBar: ProgressBar
-    private lateinit var percent: TextView
-    private val tick = object : Runnable {
-        override fun run() {
-            if (progress < 100) {
-                progress = (progress + 2).coerceAtMost(100)
-                progressBar.progress = progress
-                percent.text = "$progress%"
-                handler.postDelayed(this, 80)
-            }
-        }
-    }
-
+    @Suppress("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.rgb(10, 18, 38)
-        window.navigationBarColor = Color.rgb(10, 18, 38)
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(32, 32, 32, 32)
-            setBackgroundColor(Color.rgb(10, 18, 38))
-        }
-        val title = TextView(this).apply {
-            text = "Kujt i ngec Kerri"
-            textSize = 30f
-            setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER
-            typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD)
-        }
-        val loading = TextView(this).apply {
-            text = "Loading..."
-            textSize = 16f
-            setTextColor(Color.LTGRAY)
-            gravity = Gravity.CENTER
-            setPadding(0, 22, 0, 14)
-        }
-        progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-            max = 100
-            progress = 0
-            progressTintList = android.content.res.ColorStateList.valueOf(Color.rgb(64, 145, 255))
-            progressBackgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(39, 53, 78))
-        }
-        percent = TextView(this).apply {
-            text = "0%"
-            textSize = 14f
-            setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER
-            setPadding(0, 10, 0, 0)
-        }
-        root.addView(title, LinearLayout.LayoutParams(-1, -2))
-        root.addView(loading, LinearLayout.LayoutParams(-1, -2))
-        root.addView(progressBar, LinearLayout.LayoutParams(-1, 8))
-        root.addView(percent, LinearLayout.LayoutParams(-1, -2))
-        setContentView(root)
-        handler.postDelayed(tick, 80)
+        window.statusBarColor = android.graphics.Color.rgb(8, 20, 38)
+        window.navigationBarColor = android.graphics.Color.rgb(8, 20, 38)
+        val web = WebView(this)
+        web.settings.javaScriptEnabled = true
+        web.settings.domStorageEnabled = true
+        web.webViewClient = WebViewClient()
+        web.webChromeClient = WebChromeClient()
+        web.loadDataWithBaseURL(
+            "https://raw.githubusercontent.com/ermalxhafa91ex18-stack/Kujt-i-ngec-Kerri/main/",
+            GAME_HTML, "text/html", "UTF-8", null
+        )
+        setContentView(web)
     }
 
-    override fun onDestroy() {
-        handler.removeCallbacks(tick)
-        super.onDestroy()
+    companion object {
+        private val GAME_HTML = """
+<!doctype html>
+<html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081426;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+#app{max-width:700px;margin:auto;padding:14px;min-height:100vh;display:flex;flex-direction:column}
+header{text-align:center;padding:8px 0 14px}h1{font-size:25px;margin:0 0 5px} .sub{color:#9eb3cf;font-size:12px}
+.scorebar{display:flex;justify-content:space-between;background:#12243d;border:1px solid #294261;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.table{background:radial-gradient(ellipse,#17654d,#104535 72%,#0b3029);border:5px solid #76542e;border-radius:28px;padding:14px 10px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 25px #031b16}
+.opponents{display:flex;justify-content:space-around;gap:8px}.player{background:#10243bdc;border:1px solid #7890a0;border-radius:12px;padding:8px 10px;text-align:center;min-width:78px}
+.player.active{outline:2px solid #ffd166;background:#273d55}.name{font-size:12px;font-weight:bold}.count{font-size:11px;color:#c4d4e8;margin-top:4px}
+.backrow{display:flex;justify-content:center;gap:3px;margin-top:6px}.back{width:24px;height:35px;border-radius:4px;border:1px solid #d9e6f3;background:repeating-linear-gradient(45deg,#173f79,#173f79 3px,#e7edf5 4px,#e7edf5 5px)}
+.center{text-align:center;color:#e4f1e9;font-size:13px;padding:10px}.turn{font-weight:bold;color:#ffe08a}
+.bottom{margin-top:14px;background:#12243d;border:1px solid #294261;border-radius:14px;padding:12px}
+.handtitle{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}.hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:104px}
+.card{width:54px;height:80px;object-fit:contain;background:white;border-radius:5px;box-shadow:0 2px 6px #0008}
+.action{width:100%;border:0;border-radius:12px;background:#2878dc;color:white;font-size:16px;font-weight:bold;padding:14px;margin-top:12px}
+.action:disabled{opacity:.45}.message{text-align:center;color:#c4d4e8;font-size:12px;min-height:20px;margin-top:9px}
+#start,#result{position:fixed;inset:0;background:#081426ee;display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+.panel{max-width:380px;width:100%;background:#142943;border:1px solid #45617f;border-radius:18px;padding:24px;text-align:center}
+.panel h2{margin-top:0}.panel p{color:#bdcce0;line-height:1.5}
+.hidden{display:none!important}.small{font-size:11px;color:#9eb3cf}
+</style></head><body><div id="app">
+<header><h1>Kujt i ngec Kerri</h1><div class="sub">Kerri Maç · 4 lojtarë</div></header>
+<div class="scorebar"><span>Pikët: <b id="score">50</b></span><span>Raundi: <b id="round">1</b></span><span id="status">Gati</span></div>
+<div class="table">
+<div class="opponents" id="opponents"></div>
+<div class="center"><div id="turn" class="turn">Shtyp Fillo lojën</div><div id="hint">Hiq çiftet dhe shmang K♠</div></div>
+<div class="player" style="align-self:center;min-width:120px"><div class="name">Ti</div><div class="count" id="mycount">0 letra</div></div>
+</div>
+<div class="bottom"><div class="handtitle"><b>Letrat e tua</b><span id="handcount">0</span></div><div class="hand" id="hand"></div>
+<button class="action" id="draw" disabled>Fillo lojën</button><div class="message" id="message">Do të luash kundër 3 robotëve.</div></div>
+</div>
+<div id="start"><div class="panel"><h2>Kujt i ngec Kerri</h2><p>Hiq çiftet dhe mos mbet me Mbretin e Spathi (K♠).</p><button class="action" id="startbtn">Fillo lojën</button></div></div>
+<div id="result" class="hidden"><div class="panel"><h2 id="resulttitle">Loja mbaroi</h2><p id="resulttext"></p><button class="action" id="again">Luaj përsëri</button></div></div>
+<script>
+const suits=['clubs','diamonds','hearts','spades'],ranks=['2','3','4','5','6','7','8','9','10','jack','queen','king','ace'];
+const names=['Ti','Roboti 1','Roboti 2','Roboti 3'];let players=[],turn=0,score=50,round=1,busy=false,gameOver=false;
+const base='images/';
+const img=(c)=>base+c.rank+'_of_'+c.suit+'.svg';
+function deck(){let d=[];for(const s of suits)for(const r of ranks)if(r!=='king'||s==='spades')d.push({rank:r,suit:s});return d.sort(()=>Math.random()-.5)}
+function pairOut(hand){let removed=[];for(const r of ranks){let same=hand.filter(c=>c.rank===r);for(let i=0;i+1<same.length;i+=2){removed.push(same[i],same[i+1])}}return hand.filter(c=>!removed.includes(c))}
+function startGame(){score=50;round=1;newRound();document.getElementById('start').classList.add('hidden')}
+function newRound(){let d=deck();players=[{name:names[0],hand:[]},{name:names[1],hand:[]},{name:names[2],hand:[]},{name:names[3],hand:[]}];d.forEach((c,i)=>players[i%4].hand.push(c));players.forEach(p=>p.hand=pairOut(p.hand));turn=0;busy=false;gameOver=false;render();setMessage('Lojë e re! Tërhiq një letër nga Roboti 1.');setTurnText();document.getElementById('draw').textContent='Tërhiq një letër';document.getElementById('draw').disabled=false}
+function setMessage(t){document.getElementById('message').textContent=t}
+function setTurnText(){document.getElementById('turn').textContent=turn===0?'Radha jote':'Radha e '+names[turn];document.getElementById('hint').textContent=turn===0?'Tërhiq një letër të fshehur nga Roboti 1':'Robotët po luajnë automatikisht'}
+function render(){document.getElementById('score').textContent=score;document.getElementById('round').textContent=round;document.getElementById('mycount').textContent=players[0].hand.length+' letra';document.getElementById('handcount').textContent=players[0].hand.length+' letra';document.getElementById('hand').innerHTML=players[0].hand.map(c=>'<img class="card" src="'+img(c)+'" alt="'+c.rank+' of '+c.suit+'">').join('');document.getElementById('opponents').innerHTML=players.slice(1).map((p,i)=>'<div class="player '+(turn===i+1?'active':'')+'"><div class="name">'+p.name+'</div><div class="count">'+p.hand.length+' letra</div><div class="backrow">'+Array.from({length:Math.min(5,p.hand.length)},()=>'<span class="back"></span>').join('')+'</div></div>').join('');}
+function nextAlive(from){for(let k=1;k<=4;k++){let i=(from+k)%4;if(players[i].hand.length>0)return i}return -1}
+function checkEnd(){let alive=players.filter(p=>p.hand.length>0);if(alive.length<=1){gameOver=true;let loser=alive[0];let isUser=loser&&loser===players[0];if(isUser)score-=10;document.getElementById('resulttitle').textContent=isUser?'Humbje!':'Fitore!';document.getElementById('resulttext').textContent=isUser?'Mbetet K♠ te ti. Humbet 10 pikë. Pikët: '+score:(loser?loser.name+' mbeti me K♠. Ti fitove këtë raund!':'Raundi përfundoi.');document.getElementById('result').classList.remove('hidden');document.getElementById('draw').disabled=true;render();return true}return false}
+function advance(){if(checkEnd())return;let n=nextAlive(turn);if(n<0)return;turn=n;render();setTurnText();if(turn!==0){busy=true;document.getElementById('draw').disabled=true;setMessage(names[turn]+' po zgjedh një letër...');setTimeout(aiTurn,850)}else{busy=false;document.getElementById('draw').disabled=false;setMessage('Radha jote. Zgjidh një letër të fshehur nga Roboti 1.')}}
+function drawFrom(from,to){if(!players[from].hand.length)return;let idx=Math.floor(Math.random()*players[from].hand.length);let card=players[from].hand.splice(idx,1)[0];players[to].hand.push(card);let before=players[to].hand.length;players[to].hand=pairOut(players[to].hand);let paired=players[to].hand.length<before;render();setMessage(names[to]+' tërhoqi një letër '+(paired?'dhe krijoi një çift!':'pa krijuar çift.'));advance()}
+function aiTurn(){if(gameOver)return;let from=nextAlive(turn);if(from<0){checkEnd();return}drawFrom(from,turn)}
+document.getElementById('startbtn').onclick=startGame;
+document.getElementById('draw').onclick=()=>{if(turn!==0||busy||gameOver)return;let from=nextAlive(0);if(from!==1){setMessage('Nuk ka lojtar për të tërhequr letër.');return}drawFrom(from,0)};
+document.getElementById('again').onclick=()=>{round++;document.getElementById('result').classList.add('hidden');newRound()};
+</script></body></html>
+        """.trimIndent()
     }
 }
