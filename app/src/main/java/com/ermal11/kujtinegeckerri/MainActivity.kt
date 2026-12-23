@@ -61,7 +61,8 @@ header{text-align:center;padding:8px 0 14px}h1{font-size:25px;margin:0 0 5px} .s
 <div id="start"><div class="panel"><h2>Kujt i ngec Kerri</h2><p>Hiq çiftet dhe mos mbet me Mbretin e Spathi (K♠).</p><button class="action" id="startbtn">Fillo lojën</button></div></div>
 <div id="result" class="hidden"><div class="panel"><h2 id="resulttitle">Loja mbaroi</h2><p id="resulttext"></p><button class="action" id="again">Luaj përsëri</button></div></div>
 <script>
-let load=0;const loadTimer=setInterval(()=>{load=Math.min(100,load+2);document.getElementById('loadfill').style.width=load+'%';document.getElementById('loadpct').textContent=load+'%';if(load===100){clearInterval(loadTimer);setTimeout(()=>document.getElementById('splash').remove(),250)}},35);\nconst suits=['clubs','diamonds','hearts','spades'],ranks=['2','3','4','5','6','7','8','9','10','jack','queen','king','ace'];
+let load=0;const loadTimer=setInterval(()=>{load=Math.min(100,load+2);document.getElementById('loadfill').style.width=load+'%';document.getElementById('loadpct').textContent=load+'%';if(load===100){clearInterval(loadTimer);setTimeout(()=>document.getElementById('splash').remove(),250)}},35);
+const suits=['clubs','diamonds','hearts','spades'],ranks=['2','3','4','5','6','7','8','9','10','jack','queen','king','ace'];
 const names=['Ti','Roboti 1','Roboti 2','Roboti 3'];let players=[],turn=0,score=50,round=1,busy=false,gameOver=false;
 const base='images/';
 const img=(c)=>base+c.rank+'_of_'+c.suit+'.svg';
