@@ -30,7 +30,7 @@ class MainActivity : Activity() {
 <html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#081426;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-#app{max-width:700px;margin:auto;padding:14px;min-height:100vh;display:flex;flex-direction:column}
+#splash{position:fixed;inset:0;background:#081426;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px}#splash h2{font-size:30px;margin:0 0 18px}#splash .bar{width:100%;max-width:280px;height:8px;border-radius:8px;background:#27354e;overflow:hidden}#splash .fill{height:100%;width:0;background:#4091ff;transition:width .08s}#splash .pct{margin-top:10px;color:#fff;font-size:14px}#app{max-width:700px;margin:auto;padding:14px;min-height:100vh;display:flex;flex-direction:column}
 header{text-align:center;padding:8px 0 14px}h1{font-size:25px;margin:0 0 5px} .sub{color:#9eb3cf;font-size:12px}
 .scorebar{display:flex;justify-content:space-between;background:#12243d;border:1px solid #294261;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 .table{background:radial-gradient(ellipse,#17654d,#104535 72%,#0b3029);border:5px solid #76542e;border-radius:28px;padding:14px 10px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 25px #031b16}
@@ -47,7 +47,7 @@ header{text-align:center;padding:8px 0 14px}h1{font-size:25px;margin:0 0 5px} .s
 .panel{max-width:380px;width:100%;background:#142943;border:1px solid #45617f;border-radius:18px;padding:24px;text-align:center}
 .panel h2{margin-top:0}.panel p{color:#bdcce0;line-height:1.5}
 .hidden{display:none!important}.small{font-size:11px;color:#9eb3cf}
-</style></head><body><div id="app">
+</style></head><body><div id="splash"><h2>Kujt i ngec Kerri</h2><div style="color:#c4d4e8;margin-bottom:14px">Loading...</div><div class="bar"><div class="fill" id="loadfill"></div></div><div class="pct" id="loadpct">0%</div></div><div id="app">
 <header><h1>Kujt i ngec Kerri</h1><div class="sub">Kerri Maç · 4 lojtarë</div></header>
 <div class="scorebar"><span>Pikët: <b id="score">50</b></span><span>Raundi: <b id="round">1</b></span><span id="status">Gati</span></div>
 <div class="table">
@@ -61,7 +61,7 @@ header{text-align:center;padding:8px 0 14px}h1{font-size:25px;margin:0 0 5px} .s
 <div id="start"><div class="panel"><h2>Kujt i ngec Kerri</h2><p>Hiq çiftet dhe mos mbet me Mbretin e Spathi (K♠).</p><button class="action" id="startbtn">Fillo lojën</button></div></div>
 <div id="result" class="hidden"><div class="panel"><h2 id="resulttitle">Loja mbaroi</h2><p id="resulttext"></p><button class="action" id="again">Luaj përsëri</button></div></div>
 <script>
-const suits=['clubs','diamonds','hearts','spades'],ranks=['2','3','4','5','6','7','8','9','10','jack','queen','king','ace'];
+let load=0;const loadTimer=setInterval(()=>{load=Math.min(100,load+2);document.getElementById('loadfill').style.width=load+'%';document.getElementById('loadpct').textContent=load+'%';if(load===100){clearInterval(loadTimer);setTimeout(()=>document.getElementById('splash').remove(),250)}},35);\nconst suits=['clubs','diamonds','hearts','spades'],ranks=['2','3','4','5','6','7','8','9','10','jack','queen','king','ace'];
 const names=['Ti','Roboti 1','Roboti 2','Roboti 3'];let players=[],turn=0,score=50,round=1,busy=false,gameOver=false;
 const base='images/';
 const img=(c)=>base+c.rank+'_of_'+c.suit+'.svg';
@@ -78,7 +78,7 @@ function advance(){if(checkEnd())return;let n=nextAlive(turn);if(n<0)return;turn
 function drawFrom(from,to){if(!players[from].hand.length)return;let idx=Math.floor(Math.random()*players[from].hand.length);let card=players[from].hand.splice(idx,1)[0];players[to].hand.push(card);let before=players[to].hand.length;players[to].hand=pairOut(players[to].hand);let paired=players[to].hand.length<before;render();setMessage(names[to]+' tërhoqi një letër '+(paired?'dhe krijoi një çift!':'pa krijuar çift.'));advance()}
 function aiTurn(){if(gameOver)return;let from=nextAlive(turn);if(from<0){checkEnd();return}drawFrom(from,turn)}
 document.getElementById('startbtn').onclick=startGame;
-document.getElementById('draw').onclick=()=>{if(turn!==0||busy||gameOver)return;let from=nextAlive(0);if(from!==1){setMessage('Nuk ka lojtar për të tërhequr letër.');return}drawFrom(from,0)};
+document.getElementById('draw').onclick=()=>{if(turn!==0||busy||gameOver)return;let from=nextAlive(0);if(from<1){setMessage('Nuk ka lojtar për të tërhequr letër.');return}drawFrom(from,0)};
 document.getElementById('again').onclick=()=>{round++;document.getElementById('result').classList.add('hidden');newRound()};
 </script></body></html>
         """.trimIndent()
