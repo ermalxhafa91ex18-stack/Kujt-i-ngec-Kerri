@@ -47,8 +47,8 @@ header{text-align:center;padding:8px 0 14px}h1{font-size:25px;margin:0 0 5px} .s
 .panel{max-width:380px;width:100%;background:#142943;border:1px solid #45617f;border-radius:18px;padding:24px;text-align:center}
 .panel h2{margin-top:0}.panel p{color:#bdcce0;line-height:1.5}
 .hidden{display:none!important}.small{font-size:11px;color:#9eb3cf}
-</style></head><body><div id="splash"><h2>Kujt i ngec Kerri</h2><div style="color:#c4d4e8;margin-bottom:14px">Loading...</div><div class="bar"><div class="fill" id="loadfill"></div></div><div class="pct" id="loadpct">0%</div></div><div id="app">
-<header><h1>Kujt i ngec Kerri</h1><div class="sub">Kerri Maç · 4 lojtarë</div></header>
+</style></head><body><div id="splash"><h2>Kujt i ngeci Derri Maç</h2><div style="color:#c4d4e8;margin-bottom:14px">Loading...</div><div class="bar"><div class="fill" id="loadfill"></div></div><div class="pct" id="loadpct">0%</div></div><div id="app">
+<header><h1>Kujt i ngeci Derri Maç</h1><div class="sub">Derri Maç · 4 lojtarë</div></header>
 <div class="scorebar"><span>Pikët: <b id="score">50</b></span><span>Raundi: <b id="round">1</b></span><span id="status">Gati</span></div>
 <div class="table">
 <div class="opponents" id="opponents"></div>
@@ -58,7 +58,7 @@ header{text-align:center;padding:8px 0 14px}h1{font-size:25px;margin:0 0 5px} .s
 <div class="bottom"><div class="handtitle"><b>Letrat e tua</b><span id="handcount">0</span></div><div class="hand" id="hand"></div>
 <button class="action" id="draw" disabled>Fillo lojën</button><div class="message" id="message">Do të luash kundër 3 robotëve.</div></div>
 </div>
-<div id="start"><div class="panel"><h2>Kujt i ngec Kerri</h2><p>Hiq çiftet dhe mos mbet me Mbretin e Spathi (K♠).</p><button class="action" id="startbtn">Fillo lojën</button></div></div>
+<div id="start"><div class="panel"><h2>Kujt i ngeci Derri Maç</h2><p>Hiq çiftet dhe mos mbet me Mbretin e Spathi (K♠).</p><button class="action" id="startbtn">Fillo lojën</button></div></div>
 <div id="result" class="hidden"><div class="panel"><h2 id="resulttitle">Loja mbaroi</h2><p id="resulttext"></p><button class="action" id="again">Luaj përsëri</button></div></div>
 <script>
 let load=0;const loadTimer=setInterval(()=>{load=Math.min(100,load+2);document.getElementById('loadfill').style.width=load+'%';document.getElementById('loadpct').textContent=load+'%';if(load===100){clearInterval(loadTimer);setTimeout(()=>document.getElementById('splash').remove(),250)}},35);
